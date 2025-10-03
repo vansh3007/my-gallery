@@ -14,7 +14,6 @@ export default function AddImageScreen({ navigation }) {
 
   const { darkMode } = useGalleryStore((state) => state);
 
-  // Pick from Gallery
   const pickImage = async () => {
     const res = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.All,
@@ -25,7 +24,6 @@ export default function AddImageScreen({ navigation }) {
     }
   };
 
-  // Take Photo
   const takePhoto = async () => {
     const res = await ImagePicker.launchCameraAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.All,
@@ -36,7 +34,6 @@ export default function AddImageScreen({ navigation }) {
     }
   };
 
-  // Convert blob to Base64 for web
   const getBase64FromUri = async (uri) => {
     const response = await fetch(uri);
     const blob = await response.blob();
@@ -44,18 +41,17 @@ export default function AddImageScreen({ navigation }) {
       const reader = new FileReader();
       reader.onloadend = () => resolve(reader.result);
       reader.onerror = reject;
-      reader.readAsDataURL(blob); // returns data:image/jpeg;base64,...
+      reader.readAsDataURL(blob);
     });
   };
 
-  // Save Image with Metadata
   const save = async () => {
     if (!imageUri) return;
 
     let savedUri = imageUri;
 
     if (Platform.OS === "web") {
-      savedUri = await getBase64FromUri(imageUri); // ✅ Web Base64
+      savedUri = await getBase64FromUri(imageUri);
     } else {
       const baseDir = FileSystem.documentDirectory + "images/";
       try {
@@ -76,7 +72,6 @@ export default function AddImageScreen({ navigation }) {
     await saveImageMeta(item);
     navigation.goBack();
   };
-  // Toggle Voice Recognition
   const toggleVoice = async () => {
     if (!listening) {
       setListening(true);
@@ -107,7 +102,7 @@ export default function AddImageScreen({ navigation }) {
                 color={darkMode ? "#fff" : "#000"}
               />
             </TouchableOpacity>
-      {/* Image Preview / Empty State */}
+
       {imageUri ? (
         <Image source={{ uri: imageUri }} style={styles.imagePreview} />
       ) : (
@@ -126,7 +121,7 @@ export default function AddImageScreen({ navigation }) {
         </View>
       )}
 
-      {/* Pick & Take Photo Buttons */}
+
       <View style={styles.imageButtonRow}>
         <TouchableOpacity
           style={[
@@ -150,7 +145,7 @@ export default function AddImageScreen({ navigation }) {
         </TouchableOpacity>
       </View>
 
-      {/* Caption Input with Mic */}
+
       <View
         style={[styles.inputWrapper, darkMode && { backgroundColor: "#222" }]}
       >
@@ -170,7 +165,7 @@ export default function AddImageScreen({ navigation }) {
         </TouchableOpacity>
       </View>
 
-      {/* Save Button */}
+
       <TouchableOpacity
         style={styles.saveButton}
         onPress={save}

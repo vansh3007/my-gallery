@@ -1,4 +1,3 @@
-// screens/ImageDetailScreen.js
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import {
@@ -26,7 +25,7 @@ const handleShare = async () => {
   console.log("Sharing image:", image);
   try {
     if (Platform.OS === "web") {
-      // --- WEB LOGIC ---
+
       if (navigator.share) {
         if (image.uri.startsWith("data:image")) {
           const res = await fetch(image.uri);
@@ -41,13 +40,13 @@ const handleShare = async () => {
               files: [file],
             });
 
-            // Clipboard fallback for caption
+
             if (image.caption) {
               await navigator.clipboard.writeText(image.caption);
               alert("Caption copied to clipboard. Paste it after sharing ✅");
             }
           } else {
-            // fallback: download
+
             const link = document.createElement("a");
             link.href = image.uri;
             link.download = "shared-image.png";
@@ -59,7 +58,7 @@ const handleShare = async () => {
             }
           }
         } else {
-          // if it's http/https, try to share text + URL
+
           await navigator.share({
             title: "Check out this image",
             text: image.caption ?? "",
@@ -70,7 +69,7 @@ const handleShare = async () => {
         alert("Sharing not supported in this browser.");
       }
     } else {
-      // --- NATIVE (iOS/Android) ---
+
       let localUri = image.uri;
 
       if (localUri.startsWith("data:image")) {
@@ -86,14 +85,14 @@ const handleShare = async () => {
       }
 
       if (await Sharing.isAvailableAsync()) {
-        // Share the image file
+
         await Sharing.shareAsync(localUri, {
           dialogTitle: "Share Image",
           mimeType: "image/jpeg",
           UTI: "public.image",
         });
       } else {
-        // Fallback: just share text+url
+
         await Share.share({
           message: image.caption ?? "Check out this image",
           url: localUri,
@@ -120,7 +119,7 @@ const handleShare = async () => {
 
   return (
     <View style={[styles.container, darkMode && styles.darkContainer]}>
-      {/* Back button */}
+
       <TouchableOpacity
         style={styles.backBtn}
         onPress={() => navigation.goBack()}
@@ -152,7 +151,7 @@ const handleShare = async () => {
         </TouchableOpacity>
       </View>
 
-      {/* Delete Confirmation Modal */}
+
       <Modal
         transparent
         animationType="fade"
@@ -243,7 +242,7 @@ const styles = StyleSheet.create({
   },
   shareText: { color: "#fff", fontWeight: "600", marginLeft: 8 },
 
-  // Modal styles
+
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",

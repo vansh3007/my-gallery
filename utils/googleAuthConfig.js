@@ -7,9 +7,8 @@ export const GOOGLE_CLIENT_ID_IOS =
 export const GOOGLE_CLIENT_ID_ANDROID =
   "895257126353-4e8tr8makond4g12mn5r1bep6kv7c7kf.apps.googleusercontent.com";
 
-// redirect URIs (expo)
 export const REDIRECT_URI =AuthSession.makeRedirectUri({
   useProxy: true,
-  scheme: "mygallery", // you can pick any custom scheme
+  scheme: "mygallery",
 });
 

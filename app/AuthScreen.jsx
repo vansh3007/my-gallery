@@ -24,7 +24,6 @@ const saveUserData = async (user, token) => {
 
 export default function AuthScreen({ navigation }) {
   const { setUser } = useGalleryStore();
-  // ------------------ Google Auth Request ------------------
  const [request, response, promptAsync] = Google.useAuthRequest({
    webClientId: GOOGLE_CLIENT_ID_WEB,
    iosClientId: GOOGLE_CLIENT_ID_IOS,
@@ -34,7 +33,6 @@ export default function AuthScreen({ navigation }) {
  });
 
 
-  // ------------------ Handle Response ------------------
   useEffect(() => {
     const fetchUserInfo = async (accessToken) => {
       try {
@@ -71,13 +69,12 @@ export default function AuthScreen({ navigation }) {
     }
   }, [response]);
 
-  // ------------------ UI ------------------
   return (
     <View style={styles.container}>
       <Text style={styles.title}>My Gallery</Text>
       <Button
         title="Sign in with Google"
-        disabled={!request} // ✅ fix: should be disabled if request is null
+        disabled={!request}
         onPress={() => promptAsync()}
       />
       {Platform.OS !== "web" && (

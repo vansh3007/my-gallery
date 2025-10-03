@@ -45,7 +45,7 @@ useEffect(() => {
     setImages(all);
   });
 
-  return unsubscribe; // Clean up listener
+  return unsubscribe;
 }, [navigation]);
 
 
@@ -57,7 +57,7 @@ useEffect(() => {
     <View
       style={[styles.container, darkMode && { backgroundColor: "#121212" }]}
     >
-      {/* Header */}
+
       <View style={styles.header}>
         <TouchableOpacity onPress={() => setDarkMode(!darkMode)}>
           <Ionicons
@@ -92,17 +92,17 @@ useEffect(() => {
         </TouchableOpacity>
       </View>
 
-      {/* Profile Menu & Overlay */}
+
       {profileMenuVisible && (
         <>
-          {/* Overlay to close menu */}
+
           <TouchableWithoutFeedback
             onPress={() => setProfileMenuVisible(false)}
           >
             <View style={styles.menuOverlay} />
           </TouchableWithoutFeedback>
 
-          {/* Menu */}
+
           <View
             style={[
               styles.profileMenu,
@@ -138,7 +138,7 @@ useEffect(() => {
         </>
       )}
 
-      {/* Image Grid */}
+
       <FlatList
         data={filteredImages}
         keyExtractor={(i) => i.id}
@@ -162,7 +162,7 @@ useEffect(() => {
         )}
       />
 
-      {/* Floating Add Button */}
+
       <TouchableOpacity
         style={styles.floatingBtn}
         onPress={() => navigation.navigate("AddImageScreen")}

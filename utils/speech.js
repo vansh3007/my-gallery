@@ -4,7 +4,6 @@ import { PermissionsAndroid, Platform } from "react-native";
 let recognizer = null;
 let onResultCallback = null;
 
-// Ask for microphone permission (Android only)
 async function requestMicPermission() {
   if (Platform.OS === "android") {
     const granted = await PermissionsAndroid.request(
@@ -53,17 +52,17 @@ export async function startVoiceRecognition(onResult) {
     }
 
     try {
-      // Stop any existing recognition first
+  
       await Voice.stop();
       await Voice.destroy();
     } catch (e) {
-      // Ignore errors if nothing was running
+
     }
 
-    // Clear any old listeners
+
     Voice.removeAllListeners();
 
-    // Register events
+
     Voice.onSpeechStart = (e) => {
       console.log("Speech started:", e);
       recognizer = Voice;
